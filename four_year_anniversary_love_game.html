@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four Years, One Favorite Person 💗</title>
+<style>
+  :root { --pink:#ff6f9f; --rose:#ffb3c7; --ink:#542b43; --cream:#fff8f8; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #ffe0ea 0, transparent 32%),
+                radial-gradient(circle at 85% 80%, #ffd7e4 0, transparent 35%), #fff7f8;
+    overflow-x:hidden;
+  }
+  .wrap { width:min(900px, 92vw); margin:0 auto; padding:34px 0 50px; }
+  header { text-align:center; padding:12px 10px 22px; }
+  .eyebrow { letter-spacing:.18em; text-transform:uppercase; font-size:.75rem; color:#b45b7b; }
+  h1 { font-size:clamp(2.2rem, 7vw, 4.5rem); line-height:1.02; margin:12px 0; color:#a63d68; }
+  .subtitle { font-size:1.05rem; color:#85536b; }
+  .panel {
+    background:rgba(255,255,255,.82); border:1px solid #ffe0e9; border-radius:26px;
+    padding:clamp(20px,4vw,34px); box-shadow:0 18px 50px rgba(174,76,113,.10);
+    margin:18px 0;
+  }
+  .center { text-align:center; }
+  .big-heart { font-size:3.5rem; display:block; animation:beat 1.4s infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.13)} 24%{transform:scale(1)} }
+  button {
+    border:0; border-radius:999px; padding:13px 22px; font:inherit; font-weight:800;
+    color:white; background:linear-gradient(135deg,#ff75a2,#ed4f83);
+    box-shadow:0 8px 18px rgba(237,79,131,.22); cursor:pointer; transition:.18s;
+  }
+  button:hover { transform:translateY(-2px); filter:saturate(1.08); }
+  button:focus-visible { outline:3px solid #8e3f63; outline-offset:3px; }
+  .soft { background:#fff0f5; color:#a63d68; box-shadow:none; border:1px solid #ffd3e0; }
+  .hidden { display:none !important; }
+  .game-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-weight:800; color:#a63d68; }
+  .arena {
+    position:relative; height:270px; margin:18px 0; border-radius:20px; overflow:hidden;
+    background:linear-gradient(145deg,#fff0f5,#ffe1eb);
+    border:1px dashed #f5a8c2; touch-action:manipulation;
+  }
+  .heart {
+    position:absolute; border:0; padding:0; background:transparent; box-shadow:none;
+    font-size:2rem; cursor:pointer; animation:float 2.8s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-12px) rotate(8deg)} }
+  .hint { color:#95657b; font-size:.92rem; }
+  .progress { height:10px; background:#ffe2eb; border-radius:99px; overflow:hidden; margin:12px 0 4px; }
+  .bar { height:100%; width:0%; background:linear-gradient(90deg,#ff9db9,#ed4f83); transition:width .25s; }
+  .memory-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:18px; }
+  .memory { padding:18px; border-radius:18px; background:#fff1f5; border:1px solid #ffdae5; }
+  .memory b { display:block; color:#ad426d; margin-bottom:7px; }
+  .final-note { font-size:1.12rem; line-height:1.8; white-space:pre-line; }
+  footer { text-align:center; color:#a77b8e; font-size:.85rem; padding:20px 0; }
+  .sparkle { position:fixed; pointer-events:none; animation:fall 3.4s linear forwards; z-index:5; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(500deg); opacity:0; } }
+  @media (max-width:520px) { .arena{height:245px} .game-top{font-size:.92rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">A tiny surprise, made with love</div>
+    <h1>Four Years of Us 💗</h1>
+    <div class="subtitle">December 26, 2022 — December 26, 2026</div>
+  </header>
+
+  <section class="panel center" id="intro">
+    <span class="big-heart">💞</span>
+    <h2>Hey, my favorite person!</h2>
+    <p>I made you a little game. There are hearts to collect, memories to unlock, and one important message at the end.</p>
+    <p><strong>Ready for your anniversary surprise?</strong></p>
+    <button onclick="startGame()">Let's play ✨</button>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="game-top"><span>Mission: collect 10 hearts</span><span>Hearts: <span id="score">0</span>/10</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="hint">Tap or click the floating hearts before they disappear. You can do it! 💕</p>
+    <div class="arena" id="arena" aria-label="Heart collecting game"></div>
+    <div class="center"><button class="soft" onclick="spawnHeart()">I need another heart!</button></div>
+  </section>
+
+  <section class="panel hidden center" id="memories">
+    <span class="big-heart">🌷</span>
+    <h2>You collected all the love!</h2>
+    <p>Four years is made of so many little moments. Here are four little reminders.</p>
+    <div class="memory-grid">
+      <div class="memory"><b>01 · The beginning</b>December 26, 2022 — the start of our story.</div>
+      <div class="memory"><b>02 · The little things</b>The laughs, the talks, the silly moments, and all the ordinary days that became special.</div>
+      <div class="memory"><b>03 · Growing together</b>Four years of learning, cheering each other on, and making more memories.</div>
+      <div class="memory"><b>04 · Still choosing us</b>And here we are, with another chapter waiting to begin.</div>
+    </div>
+    <p style="margin-top:24px"><button onclick="revealNote()">Unlock your message 💌</button></p>
+  </section>
+
+  <section class="panel hidden center" id="letter">
+    <span class="big-heart">💖</span>
+    <h2>Happy 4th Anniversary!</h2>
+    <div class="final-note" id="note">Four years ago, our story began.
+Today, I’m celebrating every laugh, every little moment,
+and every memory that brought us here.
+
+Thank you for being part of my world.
+I hope the next chapter brings us even more reasons to smile.
+
+Happy anniversary. Here's to us. 💗
+
+— Your favorite human</div>
+    <p><button onclick="celebrate()">Celebrate! 🎉</button></p>
+    <p class="hint">P.S. This little game is yours. Play it again whenever you want.</p>
+  </section>
+  <footer>Made especially for December 26, 2026 · With lots of 💗</footer>
+</div>
+<script>
+let score = 0;
+let spawnTimer = null;
+const arena = document.getElementById('arena');
+function show(id){ document.getElementById(id).classList.remove('hidden'); }
+function hide(id){ document.getElementById(id).classList.add('hidden'); }
+function startGame(){
+  hide('intro'); show('game'); score=0; updateScore(); spawnHeart();
+  spawnTimer=setInterval(()=>{ if(score<10) spawnHeart(); },850);
+}
+function updateScore(){
+  document.getElementById('score').textContent=score;
+  document.getElementById('bar').style.width=(score*10)+'%';
+  if(score>=10){
+    clearInterval(spawnTimer);
+    setTimeout(()=>{hide('game');show('memories'); shower(18);},450);
+  }
+}
+function spawnHeart(){
+  if(score>=10) return;
+  const h=document.createElement('button');
+  h.className='heart'; h.type='button'; h.textContent=['💗','💖','💕','💘','💝'][Math.floor(Math.random()*5)];
+  h.setAttribute('aria-label','Collect heart');
+  const maxX=Math.max(0,arena.clientWidth-48), maxY=Math.max(0,arena.clientHeight-55);
+  h.style.left=(Math.random()*maxX)+'px'; h.style.top=(Math.random()*maxY)+'px';
+  h.onclick=()=>{ if(!h.isConnected)return; h.remove(); score++; updateScore(); };
+  arena.appendChild(h);
+  setTimeout(()=>h.remove(),2400);
+}
+function revealNote(){hide('memories');show('letter');shower(24);}
+function shower(n){
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const s=document.createElement('div'); s.className='sparkle';
+      s.textContent=['💗','✨','🌸','💕'][Math.floor(Math.random()*4)];
+      s.style.left=Math.random()*100+'vw'; s.style.top='-30px'; s.style.fontSize=(18+Math.random()*18)+'px';
+      document.body.appendChild(s); setTimeout(()=>s.remove(),3500);
+    },i*90);
+  }
+}
+function celebrate(){shower(55);}
+</script>
+</body>
+</html>
